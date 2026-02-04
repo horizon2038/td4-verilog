@@ -4,9 +4,14 @@ module board
 
     input logic switch_1,
     input logic switch_2,
+    input logic switch_3,
+    input logic switch_4,
+    input logic switch_5, // reset
 
-    output logic led_ready,
-    output logic led_done
+    output logic led_1,
+    output logic led_2,
+    output logic led_3,
+    output logic led_4
 );
 
 logic[3:0] port_in;
@@ -17,12 +22,16 @@ begin
     port_in = 4'b0000;
     port_in[0] = switch_1;
     port_in[1] = switch_2;
+    port_in[2] = switch_3;
+    port_in[3] = switch_4;
 end
 
 always_comb
 begin
-    led_ready = port_out[0];
-    led_done  = port_out[1];
+    led_1 = port_out[0];
+    led_2 = port_out[1];
+    led_3 = port_out[2];
+    led_4 = port_out[3];
 end
 
 // clock enable
@@ -54,7 +63,7 @@ logic [7:0] instruction;
 
 instruction_memory #(
     .DEPTH_WORDS(16),
-    .INIT_HEX_FILE("program.hex")
+    .INIT_HEX_FILE("program_io.hex")
 ) instr_mem
 (
     .address(program_counter),
@@ -70,7 +79,7 @@ logic register_carry;
 td4 cpu_core
 (
     .clk(clk),
-    .rst(1'b1),
+    .rst(switch_5),
     .clk_enable(cpu_enable),
     .instruction(instruction),
     .program_counter(program_counter),

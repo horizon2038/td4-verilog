@@ -1,11 +1,37 @@
 IO_LOC "clk" E2;
-IO_LOC "switch_1" H11;
-IO_LOC "switch_2" H10;
-IO_LOC "led_ready" E8;
-IO_LOC "led_done" D7;
+// IO_LOC "switch_1" H11;
+// IO_LOC "switch_2" H10;
+// IO_LOC "led_ready" E8;
+// IO_LOC "led_done" D7;
 
 IO_PORT "clk" PULL_MODE=DOWN DRIVE=OFF BANK_VCCIO=3.3;
-IO_PORT "switch_1" PULL_MODE=DOWN BANK_VCCIO=3.3;
-IO_PORT "switch_2" PULL_MODE=DOWN BANK_VCCIO=3.3;
-IO_PORT "led_ready" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
-IO_PORT "led_done" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// IO_PORT "switch_1" PULL_MODE=DOWN BANK_VCCIO=3.3;
+// IO_PORT "switch_2" PULL_MODE=DOWN BANK_VCCIO=3.3;
+// IO_PORT "led_ready" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+// IO_PORT "led_done" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+
+// ORANGE[L05] | YELLOW[K11] |   RED[E11] |  BROWN[A11]
+// WHITE [K05] |   GRAY[L11] | GREEN[E10] | PURPLE[A10]
+// BLUE  [C11] (RESET)
+
+IO_LOC "switch_1" L5; // orange
+IO_LOC "switch_2" K11; // yellow
+IO_LOC "switch_3" E11; // red
+IO_LOC "switch_4" A11; // brown
+IO_LOC "switch_5" C11; // blue
+
+IO_LOC "led_1" K5; // white
+IO_LOC "led_2" L11; // gray
+IO_LOC "led_3" E10; // green
+IO_LOC "led_4" A10; // purple
+
+IO_PORT "switch_1" PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_PORT "switch_2" PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_PORT "switch_3" PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_PORT "switch_4" PULL_MODE=NONE BANK_VCCIO=3.3;
+IO_PORT "switch_5" PULL_MODE=NONE BANK_VCCIO=3.3;
+
+IO_PORT "led_1" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "led_2" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "led_3" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
+IO_PORT "led_4" PULL_MODE=NONE DRIVE=8 BANK_VCCIO=3.3;
