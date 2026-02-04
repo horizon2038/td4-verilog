@@ -25,6 +25,28 @@ begin
     led_done  = port_out[1];
 end
 
+// clock enable
+localparam int unsigned CLK_HZ = 50_000_000;
+localparam int unsigned TARGET_HZ = 10;
+localparam int unsigned DIVIDER = CLK_HZ / TARGET_HZ;
+
+logic [$clog2(DIVIDER)-1:0] enable_counter;
+logic cpu_enable;
+
+always_ff @(posedge clk)
+begin
+    if (enable_counter == DIVIDER - 1)
+    begin
+        enable_counter <= 0;
+        cpu_enable <= 1'b1;
+    end
+    else
+    begin
+        enable_counter <= enable_counter + 1;
+        cpu_enable <= 1'b0;
+    end
+end
+
 // instruction fetch
 
 logic [3:0] program_counter;
@@ -49,6 +71,7 @@ td4 cpu_core
 (
     .clk(clk),
     .rst(1'b1),
+    .clk_enable(cpu_enable),
     .instruction(instruction),
     .program_counter(program_counter),
     .port_in(port_in),

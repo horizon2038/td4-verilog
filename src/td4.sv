@@ -2,6 +2,7 @@ module td4
 (
     input logic clk,
     input logic rst,
+    input logic clk_enable,
 
     input logic [7:0] instruction,
     output logic [3:0] program_counter,
@@ -51,6 +52,7 @@ module td4
     register_file regs
     (
         .clk(clk),
+        .clk_enable(clk_enable),
         .rst(rst),
         .next_register_a(next_register_a),
         .next_register_b(next_register_b),
@@ -154,8 +156,11 @@ module td4
             port_out        <= 4'b0000;
         end
         else begin
-            program_counter <= next_program_counter;
-            port_out        <= next_port_out;
+            if (clk_enable)
+            begin
+                program_counter <= next_program_counter;
+                port_out        <= next_port_out;
+            end
         end
     end
 endmodule

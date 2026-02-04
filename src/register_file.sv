@@ -2,6 +2,7 @@ module register_file
 (
     input logic clk,
     input logic rst,
+    input logic clk_enable,
 
     // update signals
     input logic [3:0] next_register_a,
@@ -21,10 +22,13 @@ module register_file
             register_carry <= 1'b0;
         end
         else begin
-            // update registers
-            register_a <= next_register_a;
-            register_b <= next_register_b;
-            register_carry <= next_register_carry;
+            if (clk_enable)
+            begin
+                // update registers
+                register_a <= next_register_a;
+                register_b <= next_register_b;
+                register_carry <= next_register_carry;
+            end
         end
     end
 endmodule
